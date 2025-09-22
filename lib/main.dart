@@ -1,7 +1,5 @@
-import 'dart:ui' as ui;
-import 'dart:html';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_web_naver_map_api/naver_map.dart';
 
 void main() {
   runApp(const MyApp());
@@ -33,16 +31,6 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   @override
   void initState() {
-    // ignore: undefined_prefixed_name
-    ui.platformViewRegistry.registerViewFactory(
-      'naver-map',
-      (int viewId) => IFrameElement()
-        ..style.width = '100%'
-        ..style.height = '100%'
-        ..src = 'assets/map.html'
-        ..style.border = 'none',
-    );
-
     super.initState();
   }
 
@@ -56,7 +44,7 @@ class _HomePageState extends State<HomePage> {
         child: SizedBox(
           height: MediaQuery.of(context).size.height,
           width: double.infinity,
-          child: HtmlElementView(viewType: 'naver-map'),
+          child: const NaverMap(),
         ),
       ),
     );
